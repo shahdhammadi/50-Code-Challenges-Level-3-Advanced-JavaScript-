@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><body>
+<h3>21) دالة assert</h3>
+<pre>
+function assert(condition, message) {
+    if (!condition) {
+        throw new Error(message || "Assertion failed");
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+function assert(condition, message) {
+    if (!condition) {
+        throw new Error(message || "Assertion failed");
+    }
+}
+try {
+    assert(1 === 2, "Numbers should be equal");
+} catch (e) {
+    document.getElementById('r').innerHTML = e.message;
+}
+</script></body></html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><body>
+<h3>58) Cache للطلبات</h3>
+<pre>
+const cache = new Map();
+async function fetchWithCache(url) {
+    if (cache.has(url)) {
+        const cached = cache.get(url);
+        if (Date.now() - cached.timestamp < 20000) {
+            return cached.data;
+        }
+    }
+    const response = await fetch(url);
+    const data = await response.json();
+    cache.set(url, { data, timestamp: Date.now() });
+    return data;
+}
+</pre>
+<div id="r"></div>
+<script>
+const cache = new Map();
+async function fetchWithCache(url) {
+    if (cache.has(url)) {
+        const cached = cache.get(url);
+        if (Date.now() - cached.timestamp < 20000) {
+            return "Cached: " + cached.data;
+        }
+    }
+    // محاكاة fetch
+    const data = "Data from " + url;
+    cache.set(url, { data, timestamp: Date.now() });
+    return "Fresh: " + data;
+}
+fetchWithCache("/api").then(result => {
+    document.getElementById('r').innerHTML = result;
+});
+</script></body></html>

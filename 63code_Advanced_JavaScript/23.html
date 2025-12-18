@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><body>
+<h3>23) حذف عناصر DOM وإزالة event listeners</h3>
+<pre>
+// إضافة عناصر
+const elements = [];
+for (let i = 0; i < 10; i++) {
+    const el = document.createElement('div');
+    el.onclick = () => console.log(i);
+    elements.push(el);
+}
+
+// تنظيف الذاكرة
+elements.forEach(el => {
+    el.onclick = null;
+    el.remove();
+});
+elements.length = 0;
+</pre>
+<div id="r"></div>
+<script>
+const elements = [];
+for (let i = 0; i < 3; i++) {
+    const el = document.createElement('div');
+    el.textContent = "Element " + i;
+    el.onclick = () => console.log(i);
+    elements.push(el);
+    document.body.appendChild(el);
+}
+setTimeout(() => {
+    elements.forEach(el => {
+        el.onclick = null;
+        el.remove();
+    });
+    elements.length = 0;
+    document.getElementById('r').innerHTML = "Cleaned up!";
+}, 1000);
+</script></body></html>

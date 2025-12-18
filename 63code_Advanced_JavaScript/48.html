@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><body>
+<h3>48) Observer Pattern</h3>
+<pre>
+class Observable {
+    constructor() {
+        this.observers = [];
+    }
+    subscribe(fn) {
+        this.observers.push(fn);
+    }
+    unsubscribe(fn) {
+        this.observers = this.observers.filter(sub => sub !== fn);
+    }
+    notify(data) {
+        this.observers.forEach(observer => observer(data));
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+class Observable {
+    constructor() { this.observers = []; }
+    subscribe(fn) { this.observers.push(fn); }
+    unsubscribe(fn) { this.observers = this.observers.filter(sub => sub !== fn); }
+    notify(data) { this.observers.forEach(observer => observer(data)); }
+}
+const observable = new Observable();
+observable.subscribe(data => {
+    document.getElementById('r').innerHTML = 
+        "Received: " + data;
+});
+setTimeout(() => observable.notify("Hello!"), 1000);
+</script></body></html>

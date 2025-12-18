@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><body>
+<h3>34) Stack vs Heap</h3>
+<pre>
+// Stack: للمتغيرات القابلة للتعقب
+let x = 5; // في Stack
+let y = x; // نسخ القيمة
+
+// Heap: للكائنات الكبيرة
+let obj1 = { name: "Ali" }; // في Heap
+let obj2 = obj1; // نسخ المرجع
+obj2.name = "Ahmed"; // يؤثر على obj1
+</pre>
+<div id="r"></div>
+<script>
+let x = 5;
+let y = x;
+y = 10;
+
+let obj1 = { name: "Ali" };
+let obj2 = obj1;
+obj2.name = "Ahmed";
+
+document.getElementById('r').innerHTML = 
+    "x = " + x + ", y = " + y + "<br>" +
+    "obj1.name = " + obj1.name + ", obj2.name = " + obj2.name;
+</script></body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><body>
+<h3>51) Module لإدارة المهام</h3>
+<pre>
+const TodoModule = (function() {
+    let todos = [];
+    
+    return {
+        add: function(todo) {
+            todos.push(todo);
+        },
+        remove: function(index) {
+            todos.splice(index, 1);
+        },
+        getAll: function() {
+            return [...todos];
+        },
+        clear: function() {
+            todos = [];
+        }
+    };
+})();
+</pre>
+<div id="r"></div>
+<script>
+const TodoModule = (function() {
+    let todos = [];
+    
+    return {
+        add: function(todo) {
+            todos.push(todo);
+        },
+        remove: function(index) {
+            todos.splice(index, 1);
+        },
+        getAll: function() {
+            return [...todos];
+        },
+        clear: function() {
+            todos = [];
+        }
+    };
+})();
+TodoModule.add("Learn JavaScript");
+TodoModule.add("Build project");
+document.getElementById('r').innerHTML = 
+    JSON.stringify(TodoModule.getAll());
+</script></body></html>

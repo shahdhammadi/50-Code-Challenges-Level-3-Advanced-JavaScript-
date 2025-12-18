@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><body>
+<h3>17) دالة القسمة مع التحقق من الصفر</h3>
+<pre>
+function divide(a, b) {
+    if (b === 0) {
+        throw new Error("Division by zero");
+    }
+    return a / b;
+}
+</pre>
+<div id="r"></div>
+<script>
+function divide(a, b) {
+    if (b === 0) {
+        throw new Error("Division by zero");
+    }
+    return a / b;
+}
+try {
+    document.getElementById('r').innerHTML = 
+        "10/2 = " + divide(10, 2) + "<br>" +
+        "10/0 = " + divide(10, 0);
+} catch (e) {
+    document.getElementById('r').innerHTML = e.message;
+}
+</script></body></html>

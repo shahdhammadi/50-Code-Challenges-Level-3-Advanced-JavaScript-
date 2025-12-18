@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><body>
+<h3>14) استخدام type='module' في المتصفح</h3>
+<pre>
+&lt;script type="module"&gt;
+    import { add } from './math.js';
+    console.log(add(2, 3));
+&lt;/script&gt;
+</pre>
+<div id="r"></div>
+<script>
+// محاكاة module
+const math = { add: (a,b) => a+b };
+document.getElementById('r').innerHTML = 
+    "add(2,3) = " + math.add(2,3);
+</script></body></html>

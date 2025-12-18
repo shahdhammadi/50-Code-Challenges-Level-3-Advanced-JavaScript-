@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><body>
+<h3>45) Singleton للإعدادات</h3>
+<pre>
+const Settings = (function() {
+    let instance;
+    function createInstance() {
+        return {
+            theme: "dark",
+            language: "ar",
+            getConfig: function() {
+                return `Theme: ${this.theme}, Lang: ${this.language}`;
+            }
+        };
+    }
+    return {
+        getInstance: function() {
+            if (!instance) {
+                instance = createInstance();
+            }
+            return instance;
+        }
+    };
+})();
+</pre>
+<div id="r"></div>
+<script>
+const Settings = (function() {
+    let instance;
+    function createInstance() {
+        return {
+            theme: "dark",
+            language: "ar",
+            getConfig: function() {
+                return `Theme: ${this.theme}, Lang: ${this.language}`;
+            }
+        };
+    }
+    return {
+        getInstance: function() {
+            if (!instance) {
+                instance = createInstance();
+            }
+            return instance;
+        }
+    };
+})();
+const s1 = Settings.getInstance();
+const s2 = Settings.getInstance();
+document.getElementById('r').innerHTML = 
+    s1.getConfig() + "<br>" +
+    "s1 === s2: " + (s1 === s2);
+</script></body></html>

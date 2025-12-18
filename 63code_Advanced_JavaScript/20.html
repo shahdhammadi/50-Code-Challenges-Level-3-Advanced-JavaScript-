@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><body>
+<h3>20) تمييز أنواع الأخطاء</h3>
+<pre>
+try {
+    // code that might fail
+} catch (error) {
+    if (error instanceof SyntaxError) {
+        console.log("JSON error");
+    } else if (error.message.includes("network")) {
+        console.log("Network error");
+    } else {
+        console.log("Other error");
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+try {
+    JSON.parse("invalid json");
+} catch (error) {
+    document.getElementById('r').innerHTML = 
+        "Error type: " + error.name;
+}
+</script></body></html>

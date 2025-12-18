@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><body>
+<h3>35) scheduleMicrotask</h3>
+<pre>
+function scheduleMicrotask(fn) {
+    // الطريقة الأولى
+    Promise.resolve().then(fn);
+    
+    // الطريقة الثانية
+    if (typeof queueMicrotask === 'function') {
+        queueMicrotask(fn);
+    }
+}
+
+// مقارنة مع setTimeout
+scheduleMicrotask(() => console.log("Microtask"));
+setTimeout(() => console.log("Timeout"), 0);
+</pre>
+<div id="r"></div>
+<script>
+function scheduleMicrotask(fn) {
+    Promise.resolve().then(fn);
+}
+document.getElementById('r').innerHTML = 
+    "انظر Console - Microtask قبل setTimeout";
+scheduleMicrotask(() => console.log("Microtask"));
+setTimeout(() => console.log("Timeout"), 0);
+</script></body></html>

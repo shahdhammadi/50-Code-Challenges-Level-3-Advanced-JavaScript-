@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><body>
+<h3>9) مشروع بثلاثة ملفات</h3>
+<pre>
+// math.js
+export function add(a, b) { return a + b; }
+
+// dom.js
+export function createElement(tag) {
+    return document.createElement(tag);
+}
+
+// app.js
+import { add } from './math.js';
+import { createElement } from './dom.js';
+</pre>
+<div id="r"></div>
+<script>
+// محاكاة الوحدات في المتصفح
+const math = { add: (a,b) => a + b };
+const dom = { createElement: (tag) => tag };
+document.getElementById('r').innerHTML = 
+    "add(2,3) = " + math.add(2,3) + "<br>" +
+    "createElement('div') = " + dom.createElement('div');
+</script></body></html>

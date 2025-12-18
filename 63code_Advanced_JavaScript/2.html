@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><body>
+<h3>2) أنشئ دالة تأخذ برمجي جديدة</h3>
+<pre>
+function multiplyBy(x) {
+    return function(y) {
+        return x * y;
+    };
+}
+</pre>
+<div id="r"></div>
+<script>
+function multiplyBy(x) {
+    return function(y) {
+        return x * y;
+    };
+}
+const double = multiplyBy(2);
+document.getElementById('r').innerHTML = 
+    "double(5) = " + double(5);
+</script></body></html>

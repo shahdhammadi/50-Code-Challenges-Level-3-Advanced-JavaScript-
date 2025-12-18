@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><body>
+<h3>39) Pure Functions</h3>
+<pre>
+function add(a, b) {
+    return a + b; // لا تعتمد على متغيرات خارجية
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function toUpper(str) {
+    return str.toUpperCase();
+}
+</pre>
+<div id="r"></div>
+<script>
+function add(a, b) { return a + b; }
+function multiply(a, b) { return a * b; }
+function toUpper(str) { return str.toUpperCase(); }
+document.getElementById('r').innerHTML = 
+    "add(2,3) = " + add(2,3) + "<br>" +
+    "multiply(2,3) = " + multiply(2,3) + "<br>" +
+    "toUpper('hello') = " + toUpper('hello');
+</script></body></html>

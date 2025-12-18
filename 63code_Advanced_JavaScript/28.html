@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><body>
+<h3>28) Cache مع حد أقصى</h3>
+<pre>
+class Cache {
+    constructor(limit = 50) {
+        this.limit = limit;
+        this.items = new Map();
+    }
+    set(key, value) {
+        if (this.items.size >= this.limit) {
+            const firstKey = this.items.keys().next().value;
+            this.items.delete(firstKey);
+        }
+        this.items.set(key, value);
+    }
+    get(key) {
+        return this.items.get(key);
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+class Cache {
+    constructor(limit = 50) {
+        this.limit = limit;
+        this.items = new Map();
+    }
+    set(key, value) {
+        if (this.items.size >= this.limit) {
+            const firstKey = this.items.keys().next().value;
+            this.items.delete(firstKey);
+        }
+        this.items.set(key, value);
+    }
+    get(key) { return this.items.get(key); }
+}
+const cache = new Cache(3);
+cache.set('a', 1);
+cache.set('b', 2);
+cache.set('c', 3);
+cache.set('d', 4); // يزيل 'a'
+document.getElementById('r').innerHTML = 
+    "Size: " + cache.items.size + "<br>" +
+    "a = " + cache.get('a'); // undefined
+</script></body></html>

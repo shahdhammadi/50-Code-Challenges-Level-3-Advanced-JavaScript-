@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><body>
+<h3>61) Lazy Loading للصور</h3>
+<pre>
+&lt;img data-src="image.jpg" loading="lazy"&gt;
+
+// أو يدوياً
+const images = document.querySelectorAll('[data-src]');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            observer.unobserve(img);
+        }
+    });
+});
+images.forEach(img => observer.observe(img));
+</pre>
+<img data-src="C:\Users\Lenovo\Desktop\4.jpeg" loading="lazy">
+<script>
+const img = document.querySelector('img');
+setTimeout(() => {
+    img.src = img.dataset.src;
+    document.getElementById('r').innerHTML = 
+        "Image loaded lazily";
+}, 1000);
+</script></body></html>

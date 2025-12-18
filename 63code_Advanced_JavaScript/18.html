@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><body>
+<h3>18) Custom Error Class</h3>
+<pre>
+class ValidationError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = "ValidationError";
+    }
+}
+
+function validateUser(user) {
+    if (!user.name) {
+        throw new ValidationError("Name is required");
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+class ValidationError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = "ValidationError";
+    }
+}
+
+function validateUser(user) {
+    if (!user.name) {
+        throw new ValidationError("Name is required");
+    }
+}
+try {
+    validateUser({});
+} catch (e) {
+    document.getElementById('r').innerHTML = 
+        e.name + ": " + e.message;
+}
+</script></body></html>

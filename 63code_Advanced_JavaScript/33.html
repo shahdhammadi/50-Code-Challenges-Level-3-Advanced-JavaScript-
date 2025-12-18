@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><body>
+<h3>33) runHeavyWorkChunked</h3>
+<pre>
+function runHeavyWorkChunked(workFn, chunkSize) {
+    let index = 0;
+    function processChunk() {
+        const end = Math.min(index + chunkSize, total);
+        for (; index < end; index++) {
+            workFn(index);
+        }
+        if (index < total) {
+            setTimeout(processChunk, 0);
+        }
+    }
+    const total = 1000;
+    processChunk();
+}
+</pre>
+<div id="r"></div>
+<script>
+function runHeavyWorkChunked(workFn, chunkSize) {
+    let index = 0;
+    const total = 100;
+    function processChunk() {
+        const end = Math.min(index + chunkSize, total);
+        for (; index < end; index++) {
+            workFn(index);
+        }
+        if (index < total) {
+            setTimeout(processChunk, 0);
+        }
+    }
+    processChunk();
+}
+runHeavyWorkChunked(
+    i => console.log("Processed", i), 
+    10
+);
+document.getElementById('r').innerHTML = 
+    "انظر Console - العمل مقسم إلى chunks";
+</script></body></html>

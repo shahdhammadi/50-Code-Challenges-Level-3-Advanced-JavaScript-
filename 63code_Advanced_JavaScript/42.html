@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><body>
+<h3>42) Composition Function</h3>
+<pre>
+function compose(...fns) {
+    return function(x) {
+        return fns.reduceRight((acc, fn) => fn(acc), x);
+    };
+}
+</pre>
+<div id="r"></div>
+<script>
+function compose(...fns) {
+    return function(x) {
+        return fns.reduceRight((acc, fn) => fn(acc), x);
+    };
+}
+const add1 = x => x + 1;
+const multiply2 = x => x * 2;
+const addThenMultiply = compose(multiply2, add1);
+document.getElementById('r').innerHTML = 
+    "(5 + 1) * 2 = " + addThenMultiply(5);
+</script></body></html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><body>
+<h3>10) module apiClient.js</h3>
+<pre>
+// apiClient.js
+export async function getJSON(url) {
+    const response = await fetch(url);
+    return response.json();
+}
+
+// app.js
+import { getJSON } from './apiClient.js';
+</pre>
+<div id="r"></div>
+<script>
+// محاكاة fetch
+async function getJSON(url) {
+    return { data: "from " + url };
+}
+getJSON("/api/data").then(data => {
+    document.getElementById('r').innerHTML = 
+        JSON.stringify(data);
+});
+</script></body></html>

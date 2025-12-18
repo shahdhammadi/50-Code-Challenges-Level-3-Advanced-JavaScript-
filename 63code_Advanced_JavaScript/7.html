@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><body>
+<h3>7) تأخير التنفيذ باستخدام setTimeout</h3>
+<pre>
+function delay(fn, ms) {
+    return function(...args) {
+        setTimeout(() => fn(...args), ms);
+    };
+}
+</pre>
+<div id="r"></div>
+<script>
+function delay(fn, ms) {
+    return function(...args) {
+        setTimeout(() => fn(...args), ms);
+    };
+}
+const delayedLog = delay(console.log, 1000);
+document.getElementById('r').innerHTML = 
+    "سيتم الطباعة بعد ثانية (انظر Console)";
+delayedLog("Hello after 1 second");
+</script></body></html>

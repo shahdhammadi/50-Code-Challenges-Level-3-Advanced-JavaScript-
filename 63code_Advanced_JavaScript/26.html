@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><body>
+<h3>26) Component مع event listener</h3>
+<pre>
+class Component {
+    constructor() {
+        this.handleResize = () => console.log("resize");
+        window.addEventListener('resize', this.handleResize);
+    }
+    destroy() {
+        window.removeEventListener('resize', this.handleResize);
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+class Component {
+    constructor() {
+        this.handleResize = () => {
+            document.getElementById('r').innerHTML = 
+                "Resized at: " + Date.now();
+        };
+        window.addEventListener('resize', this.handleResize);
+    }
+    destroy() {
+        window.removeEventListener('resize', this.handleResize);
+    }
+}
+const comp = new Component();
+setTimeout(() => {
+    comp.destroy();
+    document.getElementById('r').innerHTML += "<br>Destroyed!";
+}, 3000);
+</script></body></html>

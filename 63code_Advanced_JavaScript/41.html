@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><body>
+<h3>41) Curry Function</h3>
+<pre>
+function curry(fn) {
+    return function curried(...args) {
+        if (args.length >= fn.length) {
+            return fn(...args);
+        } else {
+            return function(...moreArgs) {
+                return curried(...args.concat(moreArgs));
+            };
+        }
+    };
+}
+</pre>
+<div id="r"></div>
+<script>
+function curry(fn) {
+    return function curried(...args) {
+        if (args.length >= fn.length) {
+            return fn(...args);
+        } else {
+            return function(...moreArgs) {
+                return curried(...args.concat(moreArgs));
+            };
+        }
+    };
+}
+const add = (a, b, c) => a + b + c;
+const curriedAdd = curry(add);
+document.getElementById('r').innerHTML = 
+    "curriedAdd(1)(2)(3) = " + curriedAdd(1)(2)(3);
+</script></body></html>

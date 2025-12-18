@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><body>
+<h3>6) بادئة الرسائل</h3>
+<pre>
+function createPrefixer(prefix) {
+    return function(message) {
+        return prefix + " " + message;
+    };
+}
+</pre>
+<div id="r"></div>
+<script>
+function createPrefixer(prefix) {
+    return function(message) {
+        return prefix + " " + message;
+    };
+}
+const logError = createPrefixer("[ERROR]");
+const logInfo = createPrefixer("[INFO]");
+document.getElementById('r').innerHTML = 
+    logError("File not found") + "<br>" +
+    logInfo("User logged in");
+</script></body></html>

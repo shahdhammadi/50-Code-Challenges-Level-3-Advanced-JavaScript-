@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><body>
+<h3>24) Timer Manager</h3>
+<pre>
+class TimerManager {
+    constructor() {
+        this.timers = [];
+    }
+    add(fn, interval) {
+        const id = setInterval(fn, interval);
+        this.timers.push(id);
+    }
+    stopAll() {
+        this.timers.forEach(clearInterval);
+        this.timers = [];
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+class TimerManager {
+    constructor() { this.timers = []; }
+    add(fn, interval) {
+        const id = setInterval(fn, interval);
+        this.timers.push(id);
+    }
+    stopAll() {
+        this.timers.forEach(clearInterval);
+        this.timers = [];
+    }
+}
+const tm = new TimerManager();
+tm.add(() => console.log("tick"), 1000);
+setTimeout(() => {
+    tm.stopAll();
+    document.getElementById('r').innerHTML = "Timers stopped";
+}, 3000);
+</script></body></html>

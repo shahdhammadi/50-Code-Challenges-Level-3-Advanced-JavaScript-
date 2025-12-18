@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><body>
+<h3>1) اكتب دالة Counter باستخدام closure</h3>
+<pre>
+function createCounter() {
+    let count = 0;
+    return function() {
+        count++;
+        return count;
+    };
+}
+</pre>
+<div id="r"></div>
+<script>
+function createCounter() {
+    let count = 0;
+    return function() {
+        count++;
+        return count;
+    };
+}
+const c = createCounter();
+document.getElementById('r').innerHTML = 
+    c() + ", " + c() + ", " + c();
+</script></body></html>

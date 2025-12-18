@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><body>
+<h3>50) Module Pattern باستخدام IIFE</h3>
+<pre>
+const Module = (function() {
+    let privateVar = "I'm private";
+    
+    function privateMethod() {
+        return privateVar;
+    }
+    
+    return {
+        publicMethod: function() {
+            return privateMethod();
+        },
+        getData: function() {
+            return "Public data";
+        }
+    };
+})();
+</pre>
+<div id="r"></div>
+<script>
+const Module = (function() {
+    let privateVar = "I'm private";
+    
+    function privateMethod() {
+        return privateVar;
+    }
+    
+    return {
+        publicMethod: function() {
+            return privateMethod();
+        },
+        getData: function() {
+            return "Public data";
+        }
+    };
+})();
+document.getElementById('r').innerHTML = 
+    Module.publicMethod() + "<br>" +
+    Module.getData();
+</script></body></html>

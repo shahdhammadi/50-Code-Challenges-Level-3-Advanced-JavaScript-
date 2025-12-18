@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><body>
+<h3>3) دالة تنفذ مرة واحدة فقط</h3>
+<pre>
+function once(fn) {
+    let called = false;
+    let result;
+    return function(...args) {
+        if (!called) {
+            result = fn(...args);
+            called = true;
+        }
+        return result;
+    };
+}
+</pre>
+<div id="r"></div>
+<script>
+function once(fn) {
+    let called = false;
+    let result;
+    return function(...args) {
+        if (!called) {
+            result = fn(...args);
+            called = true;
+        }
+        return result;
+    };
+}
+const init = once(() => "Initialized");
+document.getElementById('r').innerHTML = 
+    init() + ", " + init() + ", " + init();
+</script></body></html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><body>
+<h3>8) التحكم في الاستدعاءات المتكررة</h3>
+<pre>
+function throttle(fn, limit) {
+    let inThrottle;
+    return function() {
+        if (!inThrottle) {
+            fn.apply(this, arguments);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}
+</pre>
+<div id="r"></div>
+<script>
+function throttle(fn, limit) {
+    let inThrottle;
+    return function() {
+        if (!inThrottle) {
+            fn.apply(this, arguments);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}
+let count = 0;
+const throttledLog = throttle(() => {
+    document.getElementById('r').innerHTML += 
+        "Called: " + (++count) + "<br>";
+}, 1000);
+// انقر بسرعة لترى تأثير throttle
+document.body.onclick = throttledLog;
+</script></body></html>

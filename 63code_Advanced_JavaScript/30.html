@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><body>
+<h3>30) مقارنة Promise.then مع setTimeout</h3>
+<pre>
+setTimeout(() => console.log("Timeout"), 0);
+Promise.resolve().then(() => console.log("Promise"));
+// الناتج: Promise ثم Timeout
+// لأن Microtasks تنفذ قبل Tasks
+</pre>
+<div id="r"></div>
+<script>
+document.getElementById('r').innerHTML = 
+    "انظر Console - Promise يظهر قبل setTimeout";
+setTimeout(() => console.log("Timeout"), 0);
+Promise.resolve().then(() => console.log("Promise"));
+</script></body></html>

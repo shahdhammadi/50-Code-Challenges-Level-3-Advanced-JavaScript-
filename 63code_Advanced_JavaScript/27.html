@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><body>
+<h3>27) Closures كبيرة وتحرير الذاكرة</h3>
+<pre>
+function createLargeClosure() {
+    const bigData = new Array(1000000).fill("data");
+    return function() {
+        // استخدام bigData
+        console.log(bigData.length);
+    };
+}
+
+// تحرير الذاكرة
+let closure = createLargeClosure();
+closure = null; // تسمح بـ garbage collection
+</pre>
+<div id="r"></div>
+<script>
+function createLargeClosure() {
+    const bigData = new Array(1000).fill("data");
+    return function() {
+        return bigData.length;
+    };
+}
+let closure = createLargeClosure();
+document.getElementById('r').innerHTML = 
+    "Closure created with " + closure() + " items";
+closure = null; // تحرير الذاكرة
+</script></body></html>

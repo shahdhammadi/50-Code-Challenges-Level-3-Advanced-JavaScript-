@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><body>
+<h3>4) دالة cache حسب المدخلات</h3>
+<pre>
+function memoize(fn) {
+    const cache = {};
+    return function(...args) {
+        const key = JSON.stringify(args);
+        if (cache[key] === undefined) {
+            cache[key] = fn(...args);
+        }
+        return cache[key];
+    };
+}
+</pre>
+<div id="r"></div>
+<script>
+function memoize(fn) {
+    const cache = {};
+    return function(...args) {
+        const key = JSON.stringify(args);
+        if (cache[key] === undefined) {
+            cache[key] = fn(...args);
+        }
+        return cache[key];
+    };
+}
+const slowAdd = memoize((a, b) => {
+    return a + b;
+});
+document.getElementById('r').innerHTML = 
+    "add(1,2) = " + slowAdd(1,2) + "<br>" +
+    "add(1,2) again = " + slowAdd(1,2);
+</script></body></html>

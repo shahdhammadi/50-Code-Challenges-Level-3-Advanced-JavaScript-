@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><body>
+<h3>38) reduce بدون استخدام Array.reduce</h3>
+<pre>
+function reduceArray(arr, reducer, initial) {
+    let accumulator = initial !== undefined ? initial : arr[0];
+    let startIndex = initial !== undefined ? 0 : 1;
+    
+    for (let i = startIndex; i < arr.length; i++) {
+        accumulator = reducer(accumulator, arr[i], i, arr);
+    }
+    return accumulator;
+}
+</pre>
+<div id="r"></div>
+<script>
+function reduceArray(arr, reducer, initial) {
+    let accumulator = initial !== undefined ? initial : arr[0];
+    let startIndex = initial !== undefined ? 0 : 1;
+    
+    for (let i = startIndex; i < arr.length; i++) {
+        accumulator = reducer(accumulator, arr[i], i, arr);
+    }
+    return accumulator;
+}
+const nums = [1, 2, 3, 4];
+const sum = reduceArray(nums, (acc, val) => acc + val, 0);
+document.getElementById('r').innerHTML = 
+    nums + " → sum = " + sum;
+</script></body></html>

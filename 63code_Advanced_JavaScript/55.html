@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><body>
+<h3>55) Debouncing للبحث</h3>
+<pre>
+function debounce(fn, delay) {
+    let timeoutId;
+    return function(...args) {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => fn(...args), delay);
+    };
+}
+
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', 
+    debounce(() => console.log("Searching..."), 300));
+</pre>
+<div id="r"></div>
+<input type="text" id="search" placeholder="Type here...">
+<script>
+function debounce(fn, delay) {
+    let timeoutId;
+    return function(...args) {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => fn(...args), delay);
+    };
+}
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', 
+    debounce(() => {
+        document.getElementById('r').innerHTML = 
+            "Searching for: " + searchInput.value;
+    }, 500));
+</script></body></html>

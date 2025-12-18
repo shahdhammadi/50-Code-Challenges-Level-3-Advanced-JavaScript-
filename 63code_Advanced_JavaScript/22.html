@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><body>
+<h3>22) نموذج form مع ValidationError</h3>
+<pre>
+const input = document.getElementById('name');
+try {
+    if (!input.value) {
+        throw new ValidationError("Field required");
+    }
+} catch (e) {
+    input.style.borderColor = 'red';
+    showError(e.message);
+}
+</pre>
+<div id="r"></div>
+<script>
+class ValidationError extends Error {
+    constructor(message) { super(message); this.name = "ValidationError"; }
+}
+const input = document.createElement('input');
+input.placeholder = "Enter name";
+document.body.appendChild(input);
+const btn = document.createElement('button');
+btn.textContent = "Validate";
+btn.onclick = () => {
+    try {
+        if (!input.value) throw new ValidationError("Name required");
+        document.getElementById('r').innerHTML = "Valid!";
+        input.style.border = "";
+    } catch (e) {
+        document.getElementById('r').innerHTML = e.message;
+        input.style.border = "2px solid red";
+    }
+};
+document.body.appendChild(btn);
+</script></body></html>

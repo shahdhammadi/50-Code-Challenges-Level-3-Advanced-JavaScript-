@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><body>
+<h3>13) index.js كـ barrel file</h3>
+<pre>
+// index.js
+export * from './math.js';
+export * from './utils.js';
+export * from './dom.js';
+
+// app.js
+import { add, multiply, createElement } from './index.js';
+</pre>
+<div id="r"></div>
+<script>
+const math = { add: (a,b) => a+b, multiply: (a,b) => a*b };
+const dom = { createElement: (t) => t };
+document.getElementById('r').innerHTML = 
+    "add(2,3) = " + math.add(2,3);
+</script></body></html>

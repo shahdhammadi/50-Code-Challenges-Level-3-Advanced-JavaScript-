@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><body>
+<h3>29) ترتيب التنفيذ في Event Loop</h3>
+<pre>
+console.log("1 - Sync");
+setTimeout(() => console.log("2 - Timeout"), 0);
+Promise.resolve().then(() => console.log("3 - Promise"));
+console.log("4 - Sync");
+// الترتيب: 1, 4, 3, 2
+</pre>
+<div id="r"></div>
+<script>
+document.getElementById('r').innerHTML = 
+    "انظر Console (F12) للترتيب";
+console.log("1 - Sync");
+setTimeout(() => console.log("2 - Timeout"), 0);
+Promise.resolve().then(() => console.log("3 - Promise"));
+console.log("4 - Sync");
+</script></body></html>

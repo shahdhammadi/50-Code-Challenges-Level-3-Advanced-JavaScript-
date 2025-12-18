@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><body>
+<h3>47) Factory Pattern للمركبات</h3>
+<pre>
+class VehicleFactory {
+    createVehicle(type) {
+        switch(type) {
+            case 'car':
+                return { wheels: 4, type: 'Car' };
+            case 'bike':
+                return { wheels: 2, type: 'Bike' };
+            case 'truck':
+                return { wheels: 6, type: 'Truck' };
+        }
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+class VehicleFactory {
+    createVehicle(type) {
+        switch(type) {
+            case 'car':
+                return { wheels: 4, type: 'Car' };
+            case 'bike':
+                return { wheels: 2, type: 'Bike' };
+            case 'truck':
+                return { wheels: 6, type: 'Truck' };
+        }
+    }
+}
+const factory = new VehicleFactory();
+const car = factory.createVehicle('car');
+document.getElementById('r').innerHTML = 
+    JSON.stringify(car);
+</script></body></html>

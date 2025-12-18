@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><body>
+<h3>11) constants.js</h3>
+<pre>
+// constants.js
+export const BASE_URL = "https://api.example.com";
+export const APP_NAME = "MyApp";
+
+// في ملف آخر
+import { BASE_URL, APP_NAME } from './constants.js';
+</pre>
+<div id="r"></div>
+<script>
+const BASE_URL = "https://api.example.com";
+const APP_NAME = "MyApp";
+document.getElementById('r').innerHTML = 
+    BASE_URL + "<br>" + APP_NAME;
+</script></body></html>

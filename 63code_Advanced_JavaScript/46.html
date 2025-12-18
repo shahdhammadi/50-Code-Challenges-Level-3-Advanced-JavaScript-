@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><body>
+<h3>46) Factory Pattern للمستخدمين</h3>
+<pre>
+class UserFactory {
+    static createUser(type) {
+        switch(type) {
+            case 'admin':
+                return { role: 'admin', permissions: ['read', 'write', 'delete'] };
+            case 'editor':
+                return { role: 'editor', permissions: ['read', 'write'] };
+            case 'guest':
+                return { role: 'guest', permissions: ['read'] };
+            default:
+                throw new Error('Invalid user type');
+        }
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+class UserFactory {
+    static createUser(type) {
+        switch(type) {
+            case 'admin':
+                return { role: 'admin', permissions: ['read', 'write', 'delete'] };
+            case 'editor':
+                return { role: 'editor', permissions: ['read', 'write'] };
+            case 'guest':
+                return { role: 'guest', permissions: ['read'] };
+            default:
+                throw new Error('Invalid user type');
+        }
+    }
+}
+const admin = UserFactory.createUser('admin');
+document.getElementById('r').innerHTML = 
+    JSON.stringify(admin, null, 2);
+</script></body></html>

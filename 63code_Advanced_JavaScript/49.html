@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><body>
+<h3>49) Observer Pattern مع UI</h3>
+<pre>
+class Store {
+    constructor() {
+        this.state = { count: 0 };
+        this.subscribers = [];
+    }
+    subscribe(fn) {
+        this.subscribers.push(fn);
+    }
+    setState(newState) {
+        this.state = { ...this.state, ...newState };
+        this.subscribers.forEach(fn => fn(this.state));
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+class Store {
+    constructor() {
+        this.state = { count: 0 };
+        this.subscribers = [];
+    }
+    subscribe(fn) { this.subscribers.push(fn); }
+    setState(newState) {
+        this.state = { ...this.state, ...newState };
+        this.subscribers.forEach(fn => fn(this.state));
+    }
+}
+const store = new Store();
+store.subscribe(state => {
+    document.getElementById('r').innerHTML = 
+        "Count: " + state.count;
+});
+setTimeout(() => store.setState({ count: 5 }), 1000);
+</script></body></html>

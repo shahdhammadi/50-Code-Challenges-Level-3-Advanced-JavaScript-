@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><body>
+<h3>12) export default للكلاس</h3>
+<pre>
+// logger.js
+export default class Logger {
+    log(msg) { console.log(msg); }
+}
+
+// app.js
+import MyLogger from './logger.js';
+const logger = new MyLogger();
+</pre>
+<div id="r"></div>
+<script>
+class Logger {
+    log(msg) { return "Log: " + msg; }
+}
+const logger = new Logger();
+document.getElementById('r').innerHTML = 
+    logger.log("Hello World");
+</script></body></html>

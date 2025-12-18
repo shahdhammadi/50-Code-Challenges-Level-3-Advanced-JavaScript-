@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><body>
+<h3>5) إدارة القيم باستخدام closure</h3>
+<pre>
+function createStorage() {
+    let data = {};
+    return {
+        set: (key, value) => data[key] = value,
+        get: (key) => data[key],
+        remove: (key) => delete data[key]
+    };
+}
+</pre>
+<div id="r"></div>
+<script>
+function createStorage() {
+    let data = {};
+    return {
+        set: (key, value) => data[key] = value,
+        get: (key) => data[key],
+        remove: (key) => delete data[key]
+    };
+}
+const store = createStorage();
+store.set('name', 'Ali');
+document.getElementById('r').innerHTML = 
+    "name = " + store.get('name');
+</script></body></html>

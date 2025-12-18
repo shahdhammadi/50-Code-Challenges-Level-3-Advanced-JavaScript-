@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><body>
+<h3>53) معالجة الأخطاء في MVC</h3>
+<pre>
+class TodoController {
+    addTodo(todo) {
+        try {
+            if (!todo) throw new Error("Todo cannot be empty");
+            this.model.add(todo);
+        } catch (error) {
+            console.error("Error:", error.message);
+            this.view.showError(error.message);
+        }
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+class TodoModel {
+    add(todo) {
+        if (!todo) throw new Error("Todo cannot be empty");
+        this.todos = this.todos || [];
+        this.todos.push(todo);
+    }
+}
+const model = new TodoModel();
+try {
+    model.add("");
+} catch (e) {
+    document.getElementById('r').innerHTML = 
+        "Error: " + e.message;
+}
+</script></body></html>

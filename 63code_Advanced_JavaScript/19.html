@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><body>
+<h3>19) fetchWithErrors</h3>
+<pre>
+async function fetchWithErrors(url) {
+    const res = await fetch(url);
+    if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+    }
+    return res.json();
+}
+</pre>
+<div id="r"></div>
+<script>
+// محاكاة fetch
+async function fetchWithErrors(url) {
+    // محاكاة خطأ
+    throw new Error("HTTP 404");
+}
+fetchWithErrors("/api")
+    .catch(e => document.getElementById('r').innerHTML = 
+        "Error: " + e.message);
+</script></body></html>

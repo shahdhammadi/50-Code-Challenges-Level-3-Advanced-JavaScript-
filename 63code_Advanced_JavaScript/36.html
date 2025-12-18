@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><body>
+<h3>36) map بدون استخدام Array.map</h3>
+<pre>
+function mapArray(arr, fn) {
+    const result = [];
+    for (let i = 0; i < arr.length; i++) {
+        result.push(fn(arr[i], i, arr));
+    }
+    return result;
+}
+</pre>
+<div id="r"></div>
+<script>
+function mapArray(arr, fn) {
+    const result = [];
+    for (let i = 0; i < arr.length; i++) {
+        result.push(fn(arr[i], i, arr));
+    }
+    return result;
+}
+const numbers = [1, 2, 3];
+const doubled = mapArray(numbers, x => x * 2);
+document.getElementById('r').innerHTML = 
+    numbers + " → " + doubled;
+</script></body></html>

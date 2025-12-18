@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><body>
+<h3>25) Memory Leak وإصلاحه</h3>
+<pre>
+// خطأ: حفظ references في global array
+const elements = [];
+function createElements() {
+    const el = document.createElement('div');
+    elements.push(el); // memory leak
+}
+
+// إصلاح: استخدام WeakMap أو تنظيف
+const weakRefs = new WeakMap();
+function createElementsSafe() {
+    const el = document.createElement('div');
+    // لا يمنع garbage collection
+}
+</pre>
+<div id="r"></div>
+<script>
+const elements = [];
+function createElements() {
+    const el = document.createElement('div');
+    elements.push(el);
+}
+// اختبار
+createElements();
+document.getElementById('r').innerHTML = 
+    "Created element in global array";
+</script></body></html>

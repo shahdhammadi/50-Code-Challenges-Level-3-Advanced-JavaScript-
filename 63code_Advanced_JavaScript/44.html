@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><body>
+<h3>44) Singleton Pattern</h3>
+<pre>
+class Database {
+    constructor() {
+        if (Database.instance) {
+            return Database.instance;
+        }
+        this.connection = "Connected";
+        Database.instance = this;
+    }
+    query(sql) {
+        return `Executing: ${sql}`;
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+class Database {
+    constructor() {
+        if (Database.instance) {
+            return Database.instance;
+        }
+        this.connection = "Connected";
+        Database.instance = this;
+    }
+    query(sql) {
+        return `Executing: ${sql}`;
+    }
+}
+const db1 = new Database();
+const db2 = new Database();
+document.getElementById('r').innerHTML = 
+    "db1 === db2: " + (db1 === db2);
+</script></body></html>

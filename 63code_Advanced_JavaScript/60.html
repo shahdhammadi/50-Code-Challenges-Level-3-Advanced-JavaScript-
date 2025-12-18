@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><body>
+<h3>60) قياس الأداء</h3>
+<pre>
+function measure(name, fn) {
+    console.time(name);
+    const result = fn();
+    console.timeEnd(name);
+    return result;
+}
+
+// استخدام
+measure('expensiveOperation', () => {
+    let sum = 0;
+    for (let i = 0; i < 1000000; i++) sum += i;
+    return sum;
+});
+</pre>
+<div id="r"></div>
+<script>
+function measure(name, fn) {
+    const start = performance.now();
+    const result = fn();
+    const end = performance.now();
+    return { result, time: end - start };
+}
+const res = measure('test', () => {
+    let sum = 0;
+    for (let i = 0; i < 100000; i++) sum += i;
+    return sum;
+});
+document.getElementById('r').innerHTML = 
+    `Result: ${res.result}, Time: ${res.time.toFixed(2)}ms`;
+</script></body></html>

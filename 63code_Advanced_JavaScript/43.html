@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><body>
+<h3>43) Immutable Data</h3>
+<pre>
+// باستخدام spread operator
+const arr = [1, 2, 3];
+const newArr = [...arr, 4]; // arr لا يتغير
+
+// باستخدام Object.assign
+const obj = { a: 1, b: 2 };
+const newObj = Object.assign({}, obj, { c: 3 });
+</pre>
+<div id="r"></div>
+<script>
+const arr = [1, 2, 3];
+const newArr = [...arr, 4];
+const obj = { a: 1, b: 2 };
+const newObj = Object.assign({}, obj, { c: 3 });
+document.getElementById('r').innerHTML = 
+    "arr = " + arr + ", newArr = " + newArr + "<br>" +
+    "obj = " + JSON.stringify(obj) + 
+    ", newObj = " + JSON.stringify(newObj);
+</script></body></html>

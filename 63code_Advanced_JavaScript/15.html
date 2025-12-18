@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><body>
+<h3>15) parseJSONSafe</h3>
+<pre>
+function parseJSONSafe(str) {
+    try {
+        return JSON.parse(str);
+    } catch {
+        return null;
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+function parseJSONSafe(str) {
+    try {
+        return JSON.parse(str);
+    } catch {
+        return null;
+    }
+}
+document.getElementById('r').innerHTML = 
+    "parseJSONSafe('{\"x\":1}') = " + 
+    JSON.stringify(parseJSONSafe('{"x":1}')) + "<br>" +
+    "parseJSONSafe('invalid') = " + 
+    parseJSONSafe('invalid');
+</script></body></html>

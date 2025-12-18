@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><body>
+<h3>62) Dynamic Import</h3>
+<pre>
+// تحميل module عند الحاجة
+button.addEventListener('click', async () => {
+    const module = await import('./heavyModule.js');
+    module.heavyFunction();
+});
+
+// مع handle errors
+try {
+    const module = await import('./module.js');
+} catch (error) {
+    console.error('Failed to load module', error);
+}
+</pre>
+<button onclick="loadModule()">Load Module</button>
+<div id="r"></div>
+<script>
+async function loadModule() {
+    // محاكاة dynamic import
+    const fakeModule = {
+        hello: () => "Hello from dynamic module!"
+    };
+    document.getElementById('r').innerHTML = 
+        fakeModule.hello();
+}
+</script></body></html>

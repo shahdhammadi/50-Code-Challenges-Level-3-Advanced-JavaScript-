@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><body>
+<h3>37) filter بدون استخدام Array.filter</h3>
+<pre>
+function filterArray(arr, predicate) {
+    const result = [];
+    for (let i = 0; i < arr.length; i++) {
+        if (predicate(arr[i], i, arr)) {
+            result.push(arr[i]);
+        }
+    }
+    return result;
+}
+</pre>
+<div id="r"></div>
+<script>
+function filterArray(arr, predicate) {
+    const result = [];
+    for (let i = 0; i < arr.length; i++) {
+        if (predicate(arr[i], i, arr)) {
+            result.push(arr[i]);
+        }
+    }
+    return result;
+}
+const nums = [1, 2, 3, 4, 5];
+const evens = filterArray(nums, x => x % 2 === 0);
+document.getElementById('r').innerHTML = 
+    nums + " → " + evens;
+</script></body></html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><body>
+<h3>54) استخدام DocumentFragment</h3>
+<pre>
+// الطريقة البطيئة
+for (let i = 0; i < 1000; i++) {
+    document.body.appendChild(document.createElement('div'));
+}
+
+// الطريقة السريعة باستخدام DocumentFragment
+const fragment = document.createDocumentFragment();
+for (let i = 0; i < 1000; i++) {
+    fragment.appendChild(document.createElement('div'));
+}
+document.body.appendChild(fragment);
+</pre>
+<div id="r"></div>
+<script>
+const fragment = document.createDocumentFragment();
+for (let i = 0; i < 5; i++) {
+    const div = document.createElement('div');
+    div.textContent = "Item " + i;
+    fragment.appendChild(div);
+}
+document.body.appendChild(fragment);
+document.getElementById('r').innerHTML = 
+    "Added 5 items using DocumentFragment";
+</script></body></html>

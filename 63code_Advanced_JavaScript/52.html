@@ -1,0 +1,59 @@
+<!DOCTYPE html><html><body>
+<h3>52) MVC Pattern</h3>
+<pre>
+// Model
+class TodoModel {
+    constructor() { this.todos = []; }
+    add(todo) { this.todos.push(todo); }
+    get() { return this.todos; }
+}
+
+// View
+class TodoView {
+    render(todos) {
+        return todos.map(t => `&lt;li&gt;${t}&lt;/li&gt;`).join('');
+    }
+}
+
+// Controller
+class TodoController {
+    constructor(model, view) {
+        this.model = model;
+        this.view = view;
+    }
+    addTodo(todo) {
+        this.model.add(todo);
+        document.getElementById('r').innerHTML = 
+            this.view.render(this.model.get());
+    }
+}
+</pre>
+<div id="r"></div>
+<script>
+class TodoModel {
+    constructor() { this.todos = []; }
+    add(todo) { this.todos.push(todo); }
+    get() { return this.todos; }
+}
+class TodoView {
+    render(todos) {
+        return todos.map(t => `<li>${t}</li>`).join('');
+    }
+}
+class TodoController {
+    constructor(model, view) {
+        this.model = model;
+        this.view = view;
+    }
+    addTodo(todo) {
+        this.model.add(todo);
+        document.getElementById('r').innerHTML = 
+            this.view.render(this.model.get());
+    }
+}
+const model = new TodoModel();
+const view = new TodoView();
+const controller = new TodoController(model, view);
+controller.addTodo("Task 1");
+controller.addTodo("Task 2");
+</script></body></html>

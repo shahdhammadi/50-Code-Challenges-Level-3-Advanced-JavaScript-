@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><body>
+<h3>56) Virtual Rendering</h3>
+<pre>
+class VirtualList {
+    constructor(container, items, itemHeight) {
+        this.container = container;
+        this.items = items;
+        this.itemHeight = itemHeight;
+        this.visibleItems = 10;
+        this.render();
+        window.addEventListener('scroll', () => this.render());
+    }
+    render() {
+        const scrollTop = window.scrollY;
+        const start = Math.floor(scrollTop / this.itemHeight);
+        const end = start + this.visibleItems;
+        const visible = this.items.slice(start, end);
+        this.container.innerHTML = visible.join('&lt;br&gt;');
+    }
+}
+</pre>
+<div id="r" style="height: 500px; overflow: auto;"></div>
+<script>
+const container = document.getElementById('r');
+const items = Array.from({length: 100}, (_, i) => `Item ${i}`);
+let start = 0;
+const visible = 10;
+
+function render() {
+    const scrollTop = container.scrollTop;
+    start = Math.floor(scrollTop / 30);
+    const visibleItems = items.slice(start, start + visible);
+    container.innerHTML = visibleItems.join('<br>');
+}
+
+container.style.height = '200px';
+render();
+container.onscroll = render;
+</script></body></html>
